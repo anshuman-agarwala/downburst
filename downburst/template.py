@@ -220,7 +220,7 @@ def domain(
     disk = etree.SubElement(devices, 'disk', type='file', device='cdrom')
     etree.SubElement(disk, 'driver', name='qemu', type='raw')
     etree.SubElement(disk, 'source', file=iso_key)
-    etree.SubElement(disk, 'target', dev='hdc', bus='ide')
+    etree.SubElement(disk, 'target', dev='hdc', bus='usb')
 
     if ram is not None:
         # default unit is kibibytes, and libvirt <0.9.11 doesn't

@@ -3,7 +3,7 @@
   <memory>524288</memory>
   <vcpu>1</vcpu>
   <os>
-    <type arch='x86_64'>hvm</type>
+    <type arch='ppc64le' machine='pseries'>hvm</type>
     <boot dev='hd'/>
   </os>
   <features>
@@ -25,22 +25,19 @@
     <!-- <disk type='file' device='cdrom'> -->
     <!--   <driver name='qemu' type='raw'/> -->
     <!--   <source file='/var/lib/libvirt/images/cloud-init.NAME.iso'/> -->
-    <!--   <target dev='hdc' bus='ide'/> -->
+    <!--   <target dev='hdc' bus='sata'/> -->
     <!--   <readonly/> -->
     <!-- </disk> -->
     <!-- <interface type='network'> -->
     <!--   <source network='default'/> -->
     <!--   <model type='virtio'/> -->
     <!-- </interface> -->
-    <serial type='pty'>
-      <target port='0'/>
-    </serial>
     <console type='pty'>
       <target type='serial' port='0'/>
     </console>
-    <input type='mouse' bus='ps2'/>
+    <!-- <input type='mouse' bus='usb'/> -->
     <graphics type='vnc' port='-1' autoport='yes'/>
-    <sound model='ich6'>
-    </sound>
+    <!-- <sound model='ich6'> -->
+	    <!-- </sound> -->
   </devices>
 </domain>

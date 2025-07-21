@@ -12,6 +12,8 @@ def lookup_emulator(xml_text, arch):
         'amd64':        'x86_64',
         'x86_64':       'x86_64',
         'i686':         'i686',
+        'ppc64le':      'ppc64le',
+        'ppc64el':      'ppc64el'
     }
     _arch = arch_map.get(arch, None)
     assert _arch

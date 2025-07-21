@@ -145,6 +145,7 @@ exec eject /dev/cdrom
         raw=raw,
         )
     clone = pool.createXML(etree.tostring(clonexml).decode(), flags=0)
+    log.debug(etree.tostring(clonexml).decode())
 
     iso_vol = iso.create_meta_iso(
         pool=pool,
@@ -219,6 +220,7 @@ exec eject /dev/cdrom
         hypervisor=args.hypervisor,
         emulator=emulator_path,
         )
+    log.debug(etree.tostring(domainxml).decode())
     dom = conn.defineXML(etree.tostring(domainxml).decode())
     dom.create()
     if distro_id() == 'darwin':

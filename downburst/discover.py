@@ -371,7 +371,7 @@ class CentOSHandler(DistroHandler):
         if arch == "arm64":
             arch = "aarch64"
         release = self.get_release(distroversion)
-        base_url = self.URL + f"/centos/{release}/{arch}/images"
+        base_url = self.URL + f"/centos/{distroversion}/{arch}/images"
         filename, serial = self.get_latest_release_image(base_url)
         log.debug(f"Found image for release '{release}': {filename} ({serial})")
         sha256 = self.get_sha256(base_url, filename)
