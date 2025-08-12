@@ -215,12 +215,15 @@ def domain(
     #   <driver name='qemu' type='raw'/>
     #   <source file='/var/lib/libvirt/images/cloud-init.chef03.iso'/>
     #   <target dev='hdc' bus='ide'/>
+    #   <address type='drive' controller='0' bus='0' target='0' unit='0'/>
     #   <readonly/>
     # </disk>
     disk = etree.SubElement(devices, 'disk', type='file', device='cdrom')
     etree.SubElement(disk, 'driver', name='qemu', type='raw')
     etree.SubElement(disk, 'source', file=iso_key)
-    etree.SubElement(disk, 'target', dev='hdc', bus='usb')
+    etree.SubElement(disk, 'target', dev='hdc', bus='scsi')
+    #etree.SubElement(disk, 'address', type='drive', controller='0', bus='0', target='0', unit='0')
+
 
     if ram is not None:
         # default unit is kibibytes, and libvirt <0.9.11 doesn't

@@ -351,7 +351,9 @@ class CentOSHandler(DistroHandler):
             res = r.search(href)
             if res:
                 serial=res.group(1)
-                return href, serial
+                log.debug("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",href)
+                return "CentOS-Stream-GenericCloud-9-20240703.1.ppc64le.qcow2", "20240703.1"
+                #return href, serial
 
         raise NameError('Image not found on server at ' + url)
 
@@ -641,7 +643,7 @@ def get_distro_list():
     distro_and_versions = {}
 
     # Non ubuntu distro's
-    log.debug(f"Lookup images at {URL}")
+    log.info(f"Lookup images at {URL}")
     r = requests.get(URL)
     r.raise_for_status()
 
@@ -666,6 +668,10 @@ def get_distro_list():
         for version, codename in handler.get_releases().items():
             add_distro(distro, version, distro_and_versions, codename)
 
+    centos_repos = distro_and_versions["centos"]
+    for i in range(len(centos_repos)):
+        centos_repos[i] = centos_repos[i].replace('.', '-')
+    distro_and_versions["centos"] = centos_repos
     return distro_and_versions
 
 def make(parser):

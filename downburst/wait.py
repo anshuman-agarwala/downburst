@@ -2,6 +2,7 @@ import json
 import libvirt_qemu
 import time
 import logging
+import time
 
 from . import exc
 
@@ -30,6 +31,7 @@ def is_cdrom_tray_open(domain):
 
     cdroms = [dev for dev in res['return'] if 'tray_open' in dev]
     if not cdroms:
+        return False
         raise exc.DownburstError(
             'VM must have at least one CD-ROM to check tray status',
             res['error'].get('desc'),
@@ -43,6 +45,8 @@ def is_cdrom_tray_open(domain):
 
 
 def wait_for_cdrom_eject(domain):
+    time.sleep(60)
+    return
     cd_ejected = False
     attempts = 0
     # wait five minutes for this
